@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Table Tennis Score Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Decorative background balls -->
+  <div class="bg-ball b1"></div>
+  <div class="bg-ball b2"></div>
+  <div class="bg-ball b3"></div>
+
+  <div class="wrapper">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="paddle-icon">🏓</div>
+      <h1>TT<span>Score</span></h1>
+      <p class="tagline">Table Tennis Match Tracker</p>
+    </header>
+
+    <!-- SETUP CARD -->
+    <section class="card setup-card" id="setup-card">
+      <h2 class="card-title">Match Setup</h2>
+
+      <div class="setup-grid">
+        <div class="input-group">
+          <label>Player 1</label>
+          <input type="text" id="p1name" placeholder="Enter name" value="Player 1" maxlength="16"/>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="input-group">
+          <label>Player 2</label>
+          <input type="text" id="p2name" placeholder="Enter name" value="Player 2" maxlength="16"/>
+        </div>
+      </div>
+
+      <div class="options-row">
+        <div class="option-group">
+          <label>Best of</label>
+          <div class="pill-group" id="bestof-group">
+            <button class="pill" data-val="1">1</button>
+            <button class="pill active" data-val="3">3</button>
+            <button class="pill" data-val="5">5</button>
+            <button class="pill" data-val="7">7</button>
+          </div>
+        </div>
+        <div class="option-group">
+          <label>First Serve</label>
+          <div class="pill-group" id="serve-group">
+            <button class="pill active" data-val="0">P1</button>
+            <button class="pill" data-val="1">P2</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="start-btn" id="start-btn">
+        <span>Start Match</span>
+        <span class="btn-icon">▶</span>
+      </button>
+    </section>
+
+    <!-- SCOREBOARD -->
+    <section class="scoreboard hidden" id="scoreboard">
+
+      <!-- Set tracker at top -->
+      <div class="set-tracker">
+        <span id="set-label">Set 1</span>
+        <div class="set-dots" id="set-dots-p1"></div>
+        <span class="set-vs">·</span>
+        <div class="set-dots" id="set-dots-p2"></div>
+      </div>
+
+      <!-- Table graphic in middle -->
+      <div class="table-graphic">
+        <div class="tt-table">
+          <div class="net"></div>
+          <div class="table-left"></div>
+          <div class="table-right"></div>
+        </div>
+        <div class="ball-bounce" id="ball-bounce">🏓</div>
+      </div>
+
+      <!-- Two player score panels -->
+      <div class="players-row">
+
+        <div class="player-panel" id="panel-p1">
+          <div class="serve-indicator" id="serve-p1">SERVE</div>
+          <div class="player-avatar" id="avatar-p1">P1</div>
+          <div class="player-label" id="label-p1">Player 1</div>
+          <div class="player-score" id="score-p1">0</div>
+          <button class="point-btn" id="point-btn-p1" onclick="addPoint(0)">+ POINT</button>
+        </div>
+
+        <div class="match-center">
+          <div class="score-divider">:</div>
+          <div class="match-info" id="match-info">First to 11</div>
+        </div>
+
+        <div class="player-panel right" id="panel-p2">
+          <div class="serve-indicator" id="serve-p2">SERVE</div>
+          <div class="player-avatar" id="avatar-p2">P2</div>
+          <div class="player-label" id="label-p2">Player 2</div>
+          <div class="player-score" id="score-p2">0</div>
+          <button class="point-btn" id="point-btn-p2" onclick="addPoint(1)">+ POINT</button>
+        </div>
+
+      </div>
+
+      <!-- Control buttons -->
+      <div class="control-bar">
+        <button class="ctrl-btn" onclick="undoPoint()">↩ Undo</button>
+        <button class="ctrl-btn" onclick="newSet()">Next Set</button>
+        <button class="ctrl-btn danger" onclick="resetAll()">✕ Reset</button>
+      </div>
+
+      <!-- Set history -->
+      <div class="history-bar" id="history-bar">
+        <span class="history-label">Set History:</span>
+        <div class="history-sets" id="history-sets"></div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- Winner overlay -->
+  <div class="winner-overlay hidden" id="winner-overlay">
+    <div class="winner-card">
+      <div class="trophy">🏆</div>
+      <div class="winner-title">Match Winner!</div>
+      <div class="winner-name" id="winner-name">Player 1</div>
+      <div class="winner-score" id="winner-score">3 - 1</div>
+      <button class="start-btn" onclick="resetAll()">Play Again</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
